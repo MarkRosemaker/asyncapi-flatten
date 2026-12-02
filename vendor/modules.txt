@@ -7,7 +7,7 @@ github.com/MarkRosemaker/asyncapi
 # github.com/MarkRosemaker/errpath v0.0.0-20261127001931-41afc0b86075
 ## explicit; go 1.23.2
 github.com/MarkRosemaker/errpath
-# github.com/MarkRosemaker/fsutil v0.0.0-20261127001933-9aff99d67f50
+# github.com/MarkRosemaker/fsutil v0.0.0-20261202170216-8a6f9c489c54
 ## explicit; go 1.26.3
 github.com/MarkRosemaker/fsutil
 github.com/MarkRosemaker/fsutil/osutil
@@ -32,8 +32,8 @@ github.com/ettle/strcase
 # github.com/go-api-libs/types v0.0.0-20261127001931-55d1cb77be3b
 ## explicit; go 1.27
 github.com/go-api-libs/types
-# github.com/spf13/afero v1.15.0
-## explicit; go 1.23.0
+# github.com/spf13/afero v1.16.1
+## explicit; go 1.26.0
 github.com/spf13/afero
 github.com/spf13/afero/internal/common
 github.com/spf13/afero/mem
