@@ -154,18 +154,28 @@ func TestRun_Errors(t *testing.T) {
 		wantStderr string
 	}{
 		{
-			name:       "missing file",
-			args:       func(t *testing.T) []string { return []string{"-spec", filepath.Join(t.TempDir(), "nope.json")} },
+			name: "missing file",
+			args: func(t *testing.T) []string {
+				t.Helper()
+
+				return []string{"-spec", filepath.Join(t.TempDir(), "nope.json")}
+			},
 			wantStderr: "asyncapi-flatten: open ",
 		},
 		{
-			name:       "unsupported extension",
-			args:       func(t *testing.T) []string { return []string{"-spec", writeSpec(t, "asyncapi.txt", spec)} },
+			name: "unsupported extension",
+			args: func(t *testing.T) []string {
+				t.Helper()
+
+				return []string{"-spec", writeSpec(t, "asyncapi.txt", spec)}
+			},
 			wantStderr: "asyncapi-flatten: unsupported file extension: .txt",
 		},
 		{
 			name: "flatten error",
 			args: func(t *testing.T) []string {
+				t.Helper()
+
 				return []string{"-spec", writeSpec(t, "asyncapi.json", strings.Replace(spec, `"type": "object"`, `"type": "whatever"`, 1))}
 			},
 			wantStderr: `asyncapi-flatten: channels["c"].messages["event"].payload: unimplemented schema type "whatever"`,

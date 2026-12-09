@@ -1,3 +1,5 @@
+// Command asyncapi-flatten flattens the AsyncAPI document at -spec,
+// api/asyncapi.json by default, and writes it back in place.
 package main
 
 import (

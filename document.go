@@ -1,3 +1,7 @@
+// Package flatten promotes what an AsyncAPI 3.x document defines inline —
+// schemas, messages, channel parameters and correlation IDs — into its
+// components, and replaces each with a $ref to it. Simple scalar schemas stay
+// where they are.
 package flatten
 
 import (
