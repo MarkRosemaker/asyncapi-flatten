@@ -90,15 +90,21 @@ func TestRun_Errors(t *testing.T) {
 		name  string
 		setup func(t *testing.T, testdata, enrich string)
 	}{
-		{"no testdata", func(*testing.T, string, string) {}},
+		{"no testdata", func(t *testing.T, _, _ string) { t.Helper() }},
 		{"unloadable fixture", func(t *testing.T, testdata, _ string) {
+			t.Helper()
+
 			writeFile(t, filepath.Join(testdata, "fixture", "api", "asyncapi.json"), "{")
 		}},
 		{"unflattenable fixture", func(t *testing.T, testdata, _ string) {
+			t.Helper()
+
 			writeFile(t, filepath.Join(testdata, "fixture", "api", "asyncapi.json"),
 				string(bytes.Replace([]byte(inputSpec), []byte(`"type": "object"`), []byte(`"type": "whatever"`), 1)))
 		}},
 		{"enrich fixture without golden.json", func(t *testing.T, testdata, enrich string) {
+			t.Helper()
+
 			writeFile(t, filepath.Join(testdata, "fixture", "api", "asyncapi.json"), inputSpec)
 			writeFile(t, filepath.Join(enrich, "fixture", "README"), "")
 		}},

@@ -38,12 +38,18 @@ func TestFlatten_ErrorPath(t *testing.T) {
 	}{
 		{
 			name: "payload",
-			doc:  func(t *testing.T) *asyncapi.Document { return minimalDoc(t, `{"type": "whatever"}`) },
+			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
+				return minimalDoc(t, `{"type": "whatever"}`)
+			},
 			want: `channels["c"].messages["m"].payload: unimplemented schema type "whatever"`,
 		},
 		{
 			name: "array item type",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"type": "array", "items": {"type": "whatever"}}`)
 			},
 			want: `channels["c"].messages["m"].payload: unimplemented item type "whatever"`,
@@ -51,6 +57,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "nested property",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"type": "object", "properties": {"p": {"type": "whatever"}}}`)
 			},
 			want: `channels["c"].messages["m"].payload.properties["p"]: unimplemented schema type "whatever"`,
@@ -58,6 +66,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "array items",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"type": "object", "properties": {"p": {"type": "array", "items": {"anyOf": [{"type": "whatever"}]}}}}`)
 			},
 			want: `channels["c"].messages["m"].payload.properties["p"].items.anyOf[0]: unimplemented schema type "whatever"`,
@@ -65,6 +75,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "allOf member",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"allOf": [{"type": "string"}, {"type": "whatever"}]}`)
 			},
 			want: `channels["c"].messages["m"].payload.allOf[1]: unimplemented schema type "whatever"`,
@@ -72,6 +84,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "oneOf member",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"oneOf": [{"type": "whatever"}]}`)
 			},
 			want: `channels["c"].messages["m"].payload.oneOf[0]: unimplemented schema type "whatever"`,
@@ -79,6 +93,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "additionalProperties",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"type": "object", "additionalProperties": {"type": "whatever"}}`)
 			},
 			want: `channels["c"].messages["m"].payload.additionalProperties: unimplemented schema type "whatever"`,
@@ -86,6 +102,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "contentSchema",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return minimalDoc(t, `{"type": "string", "contentSchema": {"type": "whatever"}}`)
 			},
 			want: `channels["c"].messages["m"].payload.contentSchema: unimplemented schema type "whatever"`,
@@ -93,6 +111,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "message headers",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return componentsDoc(t, `{"messages": {"m": {"headers": {"type": "whatever"}}}}`)
 			},
 			want: `components.messages["m"].headers: unimplemented schema type "whatever"`,
@@ -100,6 +120,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "component schema",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return componentsDoc(t, `{"schemas": {"S": {"type": "object", "properties": {"p": {"type": "whatever"}}}}}`)
 			},
 			want: `components.schemas["S"].properties["p"]: unimplemented schema type "whatever"`,
@@ -107,6 +129,8 @@ func TestFlatten_ErrorPath(t *testing.T) {
 		{
 			name: "component schema type",
 			doc: func(t *testing.T) *asyncapi.Document {
+				t.Helper()
+
 				return componentsDoc(t, `{"schemas": {"S": {"type": "whatever"}}}`)
 			},
 			want: `components.schemas["S"]: unimplemented schema type "whatever"`,
