@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/MarkRosemaker/asyncapi v0.0.0-20261209151118-cbd142256f7f
 	github.com/MarkRosemaker/errpath v0.0.0-20261209150618-2dd485f52353
-	github.com/MarkRosemaker/fsutil v0.0.0-20261209155328-0c2ef4092839
+	github.com/MarkRosemaker/fsutil v0.0.0-20261210050412-fac8c24d9e89
 	github.com/ettle/strcase v0.2.0
 )
 
