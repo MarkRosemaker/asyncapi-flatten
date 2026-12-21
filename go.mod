@@ -3,7 +3,7 @@ module github.com/MarkRosemaker/asyncapi-flatten
 go 1.27.0
 
 require (
-	github.com/MarkRosemaker/asyncapi v0.0.0-20261220171417-b7de045eaf8a
+	github.com/MarkRosemaker/asyncapi v0.0.0-20261221051151-954899279cd4
 	github.com/MarkRosemaker/errpath v0.0.0-20261220170445-235a69f00447
 	github.com/MarkRosemaker/fsutil v0.0.0-20261220170525-64932e0d2810
 	github.com/ettle/strcase v0.2.0
@@ -12,7 +12,7 @@ require (
 require (
 	cloud.google.com/go v0.123.0 // indirect
 	github.com/MarkRosemaker/json2yaml v0.0.0-20261220170510-bd81f762740f // indirect
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261220170501-67f0b7a66b51 // indirect
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261221050414-7042fbba41ad // indirect
 	github.com/MarkRosemaker/ordmap v0.0.0-20261220170759-6458493e0052 // indirect
 	github.com/MarkRosemaker/yaml v0.0.0-20261220170810-dfa0021c173e // indirect
 	github.com/MarkRosemaker/yaml2json v0.0.0-20261220170500-74ebefa3822c // indirect
