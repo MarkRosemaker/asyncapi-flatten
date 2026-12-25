@@ -1,7 +1,7 @@
 {
 	"description": "Flatten AsyncAPI 3.x specifications: move inline schemas, messages, parameters and correlation IDs into the components, so that every type has a name.",
-	"coverage": 94.6,
-	"devtoolVersion": "v0.0.0-20261224231914-493771370504",
+	"coverage": 94.7,
+	"devtoolVersion": "v0.0.0-20261225025323-a5687499ea1d",
 	"reviewed": "2026-12-25T02:53:58Z",
 	"kind": "cli",
 	"tools": {
