@@ -55,10 +55,9 @@ func run(testdata, enrichDir string) error {
 }
 
 // copyPreviousStep copies each fixture's recorded, still-unflattened
-// asyncapi-enrich output in as this repository's own input — the same
-// pairing asyncapi-codegen's tools/generate.go uses today, kept only until
-// asyncapi-codegen starts reading from this repository's own golden.json
-// instead (see docs/roadmap.md).
+// asyncapi-enrich output in as this repository's own input, where srcDir is
+// there. asyncapi-codegen's tools/generate.go copies this repository's
+// golden.json the same way.
 func copyPreviousStep(srcDir, testdata string) error {
 	entries, err := os.ReadDir(srcDir)
 	if err != nil {

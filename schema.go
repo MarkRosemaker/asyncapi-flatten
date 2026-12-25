@@ -15,15 +15,21 @@ const (
 	neverMove
 )
 
-// primaryType returns the type a schema's union actually carries data as —
-// see asyncapi-enrich's unionTypes doc comment for why the first entry is the
-// one that matters: null, when present, is always kept last.
+// primaryType returns the type a schema's union actually carries data as: the
+// first that is not null, wherever null stands. asyncapi-enrich keeps it last,
+// but people write it first as well.
 func primaryType(dt asyncapi.DataTypes) asyncapi.DataType {
+	for _, t := range dt {
+		if t != asyncapi.TypeNull {
+			return t
+		}
+	}
+
 	if len(dt) == 0 {
 		return ""
 	}
 
-	return dt[0]
+	return asyncapi.TypeNull
 }
 
 func schemaRef(d *asyncapi.Document, s *asyncapi.AnySchemaRef, name string, mode mode) error {
@@ -83,7 +89,7 @@ func schemaRef(d *asyncapi.Document, s *asyncapi.AnySchemaRef, name string, mode
 			if len(items.Properties) > 0 && mode != neverMove {
 				moveSchemaToComponents(d, name, s)
 			}
-		case asyncapi.TypeArray: // TODO: later
+		case asyncapi.TypeArray: // the array stays inline, and its items get a name
 		case "": // no explicit type — items uses anyOf/oneOf/allOf (e.g. a union)
 		default:
 			return fmt.Errorf("unimplemented item type %q", items.Type)

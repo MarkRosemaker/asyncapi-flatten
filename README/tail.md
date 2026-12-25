@@ -11,6 +11,8 @@ Inline schemas are moved to `components/schemas` when they contain meaningful st
 
 Schemas inside `allOf`, `oneOf`, and `anyOf` are never moved on their own, because they exist solely to compose a larger type. Each is still recursed into, so an object or enum nested inside one of them is still promoted.
 
+A schema with several types counts as the first that is not `null`, wherever `null` stands. Schemas in the other keywords, such as `not`, `if` or `patternProperties`, and those in traits stay where they are, for now: see the [roadmap](docs/roadmap.md).
+
 Promotion recurses: a nested object's own properties are built the same way, so an enum or object any number of levels deep still gets a name, not just one directly on a message payload.
 
 **Before** (adapted from a real fixture — see `testdata/private-file-vault`):
@@ -77,7 +79,7 @@ Promotion recurses: a nested object's own properties are built the same way, so 
 
 ### Messages
 
-Inline messages — defined directly in a channel's `messages` map rather than `$ref`'d to `components/messages` — are moved there, keyed by the same name they had in the channel. A message's own `payload`, `headers`, and `correlationId` are then flattened the same way, named from it: a message promoted as `verifyProgress` gives its payload the name `VerifyProgress`, its headers (if it has any worth naming) `VerifyProgressHeaders`, and its correlation ID `VerifyProgressCorrelationId`.
+Inline messages — defined directly in a channel's `messages` map rather than `$ref`'d to `components/messages` — are moved there, keyed by the same name they had in the channel. Where a component cannot have that name, as `user/created`, a dash stands for what it cannot hold: `user-created`. A message's own `payload`, `headers`, and `correlationId` are then flattened the same way, named from it: a message promoted as `verifyProgress` gives its payload the name `VerifyProgress`, its headers (if it has any worth naming) `VerifyProgressHeaders`, and its correlation ID `VerifyProgressCorrelationId`.
 
 ### Channel parameters
 
@@ -89,7 +91,7 @@ A message's inline `correlationId` is moved to `components/correlationIds`, name
 
 ## Name generation
 
-All names are converted to Go-style PascalCase (e.g., `verify progress result status` → `VerifyProgressResultStatus`) — matching the convention the rest of this family already uses for a message's own name. If the generated name is already taken, a numeric suffix is appended (`Name2`, `Name3`, …) to avoid collisions.
+All names are converted to Go-style PascalCase (e.g., `verify progress result status` → `VerifyProgressResultStatus`) — matching the convention the rest of this family already uses for a message's own name. Anything but an ASCII letter or digit separates words, so a property `@type` gives `Type`. If the generated name is already taken, a numeric suffix is appended (`Name2`, `Name3`, …) to avoid collisions.
 
 ## Error reporting
 
@@ -110,7 +112,7 @@ channels["userEvents"].messages["event"].payload: unimplemented schema type "wha
 
 There is no `asyncapi-compress` in this family yet to collapse the near-duplicate
 components flattening naturally produces (the same shape promoted from two
-places gets two names) — see
-[`openapi-compress`](https://github.com/MarkRosemaker/openapi-compress), which
+places gets two names): it is on the [roadmap](docs/roadmap.md).
+[`openapi-compress`](https://github.com/MarkRosemaker/openapi-compress)
 plays that role for [`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten)
 in the OpenAPI family this one mirrors.

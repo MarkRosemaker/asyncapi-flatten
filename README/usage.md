@@ -2,7 +2,7 @@
 go get -tool github.com/MarkRosemaker/asyncapi-flatten/cmd/asyncapi-flatten
 ```
 
-then `go tool asyncapi-flatten -spec api/asyncapi.json` flattens that spec (JSON or YAML; `api/asyncapi.json` is the default) in place, with its components sorted by name. If the spec was valid before, the result is validated too.
+then `go tool asyncapi-flatten -spec api/asyncapi.json` flattens that spec (JSON or YAML; `api/asyncapi.json` is the default) in place, with its components sorted by name. If the spec was valid before, the result is validated and read back too, and the file is left alone where that fails.
 
 or
 
@@ -28,7 +28,7 @@ if err := flatten.Document(doc); err != nil {
     log.Fatal(err)
 }
 
-// doc now has no nested inline objects — only $ref pointers
+// doc now holds $ref pointers where it had inline definitions
 ```
 
 `Document` is the entire public API. It modifies the document in place.

@@ -6,11 +6,8 @@ name and a single canonical location.
 
 This matters most upstream of code generation: a generator can only emit a
 named, reusable Go type for a schema that *has* a name.
-[`asyncapi-codegen`](https://github.com/MarkRosemaker/asyncapi-codegen) has its
-own, narrower version of exactly this promotion built in — see its
-`FromComponentSchemas` doc comment — because this package did not exist yet
-when that gap first needed closing. Running specs through `asyncapi-flatten`
-first is meant to make that internal logic unnecessary, the same way
-[`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten) already
-lets [`openapi-codegen`](https://github.com/MarkRosemaker/openapi-codegen)
-assume every type it sees already has a name.
+[`asyncapi-codegen`](https://github.com/MarkRosemaker/asyncapi-codegen) runs
+`asyncapi-flatten` on every specification before it generates anything, so it
+can assume every type it sees already has a name, the same way
+[`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten) lets
+[`openapi-codegen`](https://github.com/MarkRosemaker/openapi-codegen).
