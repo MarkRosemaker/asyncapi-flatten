@@ -68,6 +68,18 @@ func flattenFile(specPath string) error {
 		if err := doc.Validate(); err != nil {
 			return fmt.Errorf("produced invalid doc: %w", err)
 		}
+
+		// A reference into something that moved, such as
+		// #/channels/c/messages/m/payload, only shows when the document is read
+		// again.
+		b, err := doc.ToJSON()
+		if err != nil {
+			return err
+		}
+
+		if _, err := asyncapi.LoadFromDataJSON(b); err != nil {
+			return fmt.Errorf("produced invalid doc: %w", err)
+		}
 	}
 
 	return doc.WriteToFile(specPath)

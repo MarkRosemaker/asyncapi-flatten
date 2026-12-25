@@ -6,6 +6,10 @@ import (
 )
 
 func components(d *asyncapi.Document, c asyncapi.Components) error {
+	if err := channels(d, c.Channels); err != nil {
+		return &errpath.ErrField{Field: "channels", Err: err}
+	}
+
 	if err := schemas(d, c.Schemas); err != nil {
 		return &errpath.ErrField{Field: "schemas", Err: err}
 	}

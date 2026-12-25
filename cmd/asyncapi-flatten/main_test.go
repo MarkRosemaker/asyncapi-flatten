@@ -181,6 +181,16 @@ func TestRun_Errors(t *testing.T) {
 			wantStderr: `asyncapi-flatten: channels["c"].messages["event"].payload: unimplemented schema type "whatever"`,
 		},
 		{
+			name: "reference into what moved",
+			args: func(t *testing.T) []string {
+				t.Helper()
+
+				return []string{"-spec", writeSpec(t, "asyncapi.json", strings.Replace(spec, `"messages": {`,
+					`"messages": {"again": {"payload": {"$ref": "#/channels/c/messages/event/payload"}},`, 1))}
+			},
+			wantStderr: `couldn't resolve "#/channels/c/messages/event/payload"`,
+		},
+		{
 			name:       "unknown flag",
 			args:       func(*testing.T) []string { return []string{"-nope"} },
 			wantStderr: "flag provided but not defined: -nope",

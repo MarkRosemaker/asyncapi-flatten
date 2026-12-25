@@ -5,13 +5,6 @@
 
 <h3 align="center">Give every type in your AsyncAPI spec a name and a home.</h3>
 
-<div align="center" id=badges>
-
-
-</div>
-
-
-
 `asyncapi-flatten` eliminates nesting in [AsyncAPI 3.x](https://www.asyncapi.com/docs/reference/specification/v3.1.0)
 specifications. It promotes inline schema definitions, messages, parameters,
 and correlation IDs into the top-level `components` section and replaces them
@@ -27,14 +20,11 @@ name and a single canonical location.
 
 This matters most upstream of code generation: a generator can only emit a
 named, reusable Go type for a schema that *has* a name.
-[`asyncapi-codegen`](https://github.com/MarkRosemaker/asyncapi-codegen) has its
-own, narrower version of exactly this promotion built in — see its
-`FromComponentSchemas` doc comment — because this package did not exist yet
-when that gap first needed closing. Running specs through `asyncapi-flatten`
-first is meant to make that internal logic unnecessary, the same way
-[`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten) already
-lets [`openapi-codegen`](https://github.com/MarkRosemaker/openapi-codegen)
-assume every type it sees already has a name.
+[`asyncapi-codegen`](https://github.com/MarkRosemaker/asyncapi-codegen) runs
+`asyncapi-flatten` on every specification before it generates anything, so it
+can assume every type it sees already has a name, the same way
+[`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten) lets
+[`openapi-codegen`](https://github.com/MarkRosemaker/openapi-codegen).
 
 ## Features
 
@@ -49,7 +39,7 @@ assume every type it sees already has a name.
 go get -tool github.com/MarkRosemaker/asyncapi-flatten/cmd/asyncapi-flatten
 ```
 
-then `go tool asyncapi-flatten -spec api/asyncapi.json` flattens that spec (JSON or YAML; `api/asyncapi.json` is the default) in place, with its components sorted by name. If the spec was valid before, the result is validated too.
+then `go tool asyncapi-flatten -spec api/asyncapi.json` flattens that spec (JSON or YAML; `api/asyncapi.json` is the default) in place, with its components sorted by name. If the spec was valid before, the result is validated and read back too, and the file is left alone where that fails.
 
 or
 
@@ -75,7 +65,7 @@ if err := flatten.Document(doc); err != nil {
     log.Fatal(err)
 }
 
-// doc now has no nested inline objects — only $ref pointers
+// doc now holds $ref pointers where it had inline definitions
 ```
 
 `Document` is the entire public API. It modifies the document in place.
@@ -92,6 +82,8 @@ Inline schemas are moved to `components/schemas` when they contain meaningful st
 - in a schema format other than AsyncAPI's own (Avro, Protobuf, ...) — there is no structure to inspect, so it always gets a name
 
 Schemas inside `allOf`, `oneOf`, and `anyOf` are never moved on their own, because they exist solely to compose a larger type. Each is still recursed into, so an object or enum nested inside one of them is still promoted.
+
+A schema with several types counts as the first that is not `null`, wherever `null` stands. Schemas in the other keywords, such as `not`, `if` or `patternProperties`, and those in traits stay where they are, for now: see the [roadmap](docs/roadmap.md).
 
 Promotion recurses: a nested object's own properties are built the same way, so an enum or object any number of levels deep still gets a name, not just one directly on a message payload.
 
@@ -159,7 +151,7 @@ Promotion recurses: a nested object's own properties are built the same way, so 
 
 ### Messages
 
-Inline messages — defined directly in a channel's `messages` map rather than `$ref`'d to `components/messages` — are moved there, keyed by the same name they had in the channel. A message's own `payload`, `headers`, and `correlationId` are then flattened the same way, named from it: a message promoted as `verifyProgress` gives its payload the name `VerifyProgress`, its headers (if it has any worth naming) `VerifyProgressHeaders`, and its correlation ID `VerifyProgressCorrelationId`.
+Inline messages — defined directly in a channel's `messages` map rather than `$ref`'d to `components/messages` — are moved there, keyed by the same name they had in the channel. Where a component cannot have that name, as `user/created`, a dash stands for what it cannot hold: `user-created`. A message's own `payload`, `headers`, and `correlationId` are then flattened the same way, named from it: a message promoted as `verifyProgress` gives its payload the name `VerifyProgress`, its headers (if it has any worth naming) `VerifyProgressHeaders`, and its correlation ID `VerifyProgressCorrelationId`.
 
 ### Channel parameters
 
@@ -171,7 +163,7 @@ A message's inline `correlationId` is moved to `components/correlationIds`, name
 
 ## Name generation
 
-All names are converted to Go-style PascalCase (e.g., `verify progress result status` → `VerifyProgressResultStatus`) — matching the convention the rest of this family already uses for a message's own name. If the generated name is already taken, a numeric suffix is appended (`Name2`, `Name3`, …) to avoid collisions.
+All names are converted to Go-style PascalCase (e.g., `verify progress result status` → `VerifyProgressResultStatus`) — matching the convention the rest of this family already uses for a message's own name. Anything but an ASCII letter or digit separates words, so a property `@type` gives `Type`. If the generated name is already taken, a numeric suffix is appended (`Name2`, `Name3`, …) to avoid collisions.
 
 ## Error reporting
 
@@ -192,14 +184,15 @@ channels["userEvents"].messages["event"].payload: unimplemented schema type "wha
 
 There is no `asyncapi-compress` in this family yet to collapse the near-duplicate
 components flattening naturally produces (the same shape promoted from two
-places gets two names) — see
-[`openapi-compress`](https://github.com/MarkRosemaker/openapi-compress), which
+places gets two names): it is on the [roadmap](docs/roadmap.md).
+[`openapi-compress`](https://github.com/MarkRosemaker/openapi-compress)
 plays that role for [`openapi-flatten`](https://github.com/MarkRosemaker/openapi-flatten)
 in the OpenAPI family this one mirrors.
 
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/MarkRosemaker/asyncapi-flatten): API documentation.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 
 ## Contributing
 

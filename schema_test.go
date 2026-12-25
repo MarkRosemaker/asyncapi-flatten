@@ -208,6 +208,16 @@ func TestFlatten_PromotionRules(t *testing.T) {
 		{"object without properties stays inline", `{"type": "object"}`, nil},
 		{"object with properties", `{"type": "object", "properties": {"a": {"type": "string"}}}`, []string{"M"}},
 		{"bare properties", `{"properties": {"a": {"type": "string"}}}`, []string{"M"}},
+		{
+			"null written first",
+			`{"type": ["null", "object"], "properties": {"s": {"type": ["null", "string"], "enum": ["x", null]}}}`,
+			[]string{"M", "MS"},
+		},
+		{
+			"property names a component name cannot hold",
+			`{"type": "object", "properties": {"@type": {"type": "string", "enum": ["x"]}, "日本": {"type": "string", "enum": ["x"]}}}`,
+			[]string{"M", "M2", "MType"},
+		},
 		{"oneOf", `{"oneOf": [{"type": "string"}, {"type": "integer"}]}`, []string{"M"}},
 		{"anyOf", `{"anyOf": [{"type": "string"}, {"type": "null"}]}`, []string{"M"}},
 		{"array of strings stays inline", `{"type": "array", "items": {"type": "string"}}`, nil},

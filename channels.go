@@ -7,8 +7,8 @@ import (
 
 func channels(d *asyncapi.Document, cs asyncapi.Channels) error {
 	for name, c := range cs.ByIndex() {
-		if c.Value == nil {
-			continue // a $ref into components/channels — already flattened there
+		if c.Ref != nil {
+			continue // a $ref into components/channels — flattened there
 		}
 
 		if err := channel(d, c.Value); err != nil {
