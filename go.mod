@@ -3,19 +3,19 @@ module github.com/MarkRosemaker/asyncapi-flatten
 go 1.27.0
 
 require (
-	github.com/MarkRosemaker/asyncapi v0.0.0-20261225200151-04cbaeaaccae
+	github.com/MarkRosemaker/asyncapi v0.0.0-20261229181155-8ccd74f6d662
 	github.com/MarkRosemaker/errpath v0.0.0-20261225195727-1976e46591ac
-	github.com/MarkRosemaker/fsutil v0.0.0-20261225195723-2b90b4996657
+	github.com/MarkRosemaker/fsutil v0.0.0-20261229180838-e7f9220b05c1
 	github.com/ettle/strcase v0.2.0
 )
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
-	github.com/MarkRosemaker/json2yaml v0.0.0-20261225195723-4425e0802645 // indirect
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261225195729-3c4f7b9d976b // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261225195847-e4f9f0e8393b // indirect
-	github.com/MarkRosemaker/yaml v0.0.0-20261225195930-8cb7071901cd // indirect
-	github.com/MarkRosemaker/yaml2json v0.0.0-20261225195729-e1e0a76e1449 // indirect
+	github.com/MarkRosemaker/json2yaml v0.0.0-20261229180838-9fa4f9014b36 // indirect
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261229180838-b316c06f843b // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261229180854-f51f1d3095bb // indirect
+	github.com/MarkRosemaker/yaml v0.0.0-20261229180928-bf4edd7b59c8 // indirect
+	github.com/MarkRosemaker/yaml2json v0.0.0-20261229180838-efe3f71d9864 // indirect
 	github.com/go-api-libs/types v0.0.0-20261225195729-b828d112b072 // indirect
 	github.com/spf13/afero v1.16.1 // indirect
 	golang.org/x/text v0.45.0 // indirect
